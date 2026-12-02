@@ -109,6 +109,45 @@ def test_direct_signer_wrapper_success():
         assert mock_run.call_count == 1
 
 
+def test_direct_signer_wrapper_uses_configured_key_alias():
+    settings = {
+        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "direct_sign_ktfile": "/path/to/keytab",
+        "direct_sign_principal": "test@EXAMPLE.COM",
+        "direct_sign_key_aliases": {"production-key": "production-key-alias"},
+    }
+    sign_entry = SignEntry(
+        pub_reference="pub-ref",
+        reference="fake-reference",
+        digest="fake-digest",
+        signing_key="production-key",
+        arch="amd64",
+        repo="fake-repo",
+    )
+
+    sw = DirectSignerWrapper(config_file="fake-config-file", settings=settings)
+
+    with mock.patch.object(sw, "_run_cli") as run_cli:
+        sw._sign_containers_ep_args([sign_entry])
+
+    args = run_cli.call_args.args[0]
+    input_path = args[args.index("--input-file") + 1]
+    try:
+        import json
+
+        with open(input_path) as input_file:
+            assert json.load(input_file) == [
+                {
+                    "reference": "fake-reference",
+                    "digest": "fake-digest",
+                    "key": "production-key-alias",
+                }
+            ]
+    finally:
+        os.unlink(input_path)
+        os.unlink(args[args.index("--output-file") + 1])
+
+
 def test_direct_signer_wrapper_failure():
     settings = {
         "pyxis_server": "https://pyxis.example.com/graphql/",
