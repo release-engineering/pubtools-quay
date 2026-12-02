@@ -680,7 +680,7 @@ class DirectSignerSettingsSchema(Schema):
     num_thread_pyxis = fields.Integer(required=False, dump_default=7)
     direct_sign_ktfile = fields.String(required=True)
     direct_sign_principal = fields.String(required=True)
-    direct_signer_key_aliases = fields.Dict(
+    direct_sign_key_aliases = fields.Dict(
         keys=fields.String(), values=fields.String(), required=False
     )
 
@@ -778,7 +778,7 @@ class DirectSignerWrapper(SignerWrapper):
         self, sign_entries: List[SignEntry], task_id: Optional[str] = None
     ) -> Dict[str, Any]:
         """Sign container images using the sign subcommand of sign-container CLI."""
-        key_aliases = self.settings.get("direct_signer_key_aliases", {})
+        key_aliases = self.settings.get("direct_sign_key_aliases", {})
         requests = [
             {
                 "reference": x.reference,

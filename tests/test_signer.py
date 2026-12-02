@@ -114,7 +114,7 @@ def test_direct_signer_wrapper_uses_configured_key_alias():
         "pyxis_server": "https://pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
-        "direct_signer_key_aliases": {"production-key": "production-key-alias"},
+        "direct_sign_key_aliases": {"production-key": "production-key-alias"},
     }
     sign_entry = SignEntry(
         pub_reference="pub-ref",
