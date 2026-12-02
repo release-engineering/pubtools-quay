@@ -761,6 +761,9 @@
     <span class="n">num_thread_pyxis</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dump_default</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
     <span class="n">direct_sign_ktfile</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">String</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">direct_sign_principal</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">String</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">direct_sign_key_aliases</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span>
+        <span class="n">keys</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">String</span><span class="p">(),</span> <span class="n">values</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">String</span><span class="p">(),</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">DirectSignerWrapper</span><span class="p">(</span><span class="n">SignerWrapper</span><span class="p">):</span>
@@ -856,11 +859,12 @@
         <span class="bp">self</span><span class="p">,</span> <span class="n">sign_entries</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SignEntry</span><span class="p">],</span> <span class="n">task_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Sign container images using the sign subcommand of sign-container CLI."""</span>
+        <span class="n">key_aliases</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"direct_sign_key_aliases"</span><span class="p">,</span> <span class="p">{})</span>
         <span class="n">requests</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">{</span>
                 <span class="s2">"reference"</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">reference</span><span class="p">,</span>
                 <span class="s2">"digest"</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">digest</span><span class="p">,</span>
-                <span class="s2">"key"</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">signing_key</span><span class="p">,</span>
+                <span class="s2">"key"</span><span class="p">:</span> <span class="n">key_aliases</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">signing_key</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">signing_key</span><span class="p">),</span>
             <span class="p">}</span>
             <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">sign_entries</span>
             <span class="k">if</span> <span class="n">x</span>
