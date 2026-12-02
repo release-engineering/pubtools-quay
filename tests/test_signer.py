@@ -55,20 +55,23 @@ def test_direct_signer_wrapper_success():
     import json
 
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
         "pyxis_ssl_crtfile": "/path/to/cert",
         "pyxis_ssl_keyfile": "/path/to/key",
+        "pyxis_server": "https://pyxis.example.com",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
     }
 
     mock_ep = mock.MagicMock()
+    cli_args = []
 
     # Simulate sign-container CLI behavior
     def mock_ep_side_effect():
         import sys
 
         args = sys.argv
+        cli_args.append(args)
         if "sign" in args:
             output_idx = args.index("--output-file") + 1
             output_path = args[output_idx]
@@ -107,11 +110,16 @@ def test_direct_signer_wrapper_success():
 
         assert mock_ep.call_count == 2
         assert mock_run.call_count == 1
+        upload_args = next(args for args in cli_args if "upload" in args)
+        assert upload_args[upload_args.index("--pyxis-url") + 1] == (
+            "https://direct-pyxis.example.com/graphql/"
+        )
 
 
 def test_direct_signer_wrapper_uses_configured_key_alias():
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
         "direct_sign_key_aliases": {"production-key": "production-key-alias"},
@@ -150,7 +158,8 @@ def test_direct_signer_wrapper_uses_configured_key_alias():
 
 def test_direct_signer_wrapper_failure():
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
@@ -188,7 +197,8 @@ def test_direct_signer_wrapper_failure():
 
 def test_direct_signer_wrapper_does_not_pass_proxy_environment(monkeypatch):
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
@@ -215,7 +225,8 @@ def test_direct_signer_wrapper_does_not_pass_proxy_environment(monkeypatch):
 
 def test_direct_signer_wrapper_passes_proxy_environment_to_upload(monkeypatch):
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
@@ -253,7 +264,8 @@ def test_direct_signer_wrapper_remove_signatures():
     from pubtools._quay.signer_wrapper import DirectSignerWrapper
 
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
@@ -289,7 +301,7 @@ def test_direct_signer_wrapper_remove_signatures():
         assert args[1] == "pubtools-pyxis-delete-signatures"
         cli_args = args[2]
         assert "--pyxis-server" in cli_args
-        assert "https://pyxis.example.com/graphql/" in cli_args
+        assert "https://pyxis.example.com" in cli_args
         assert "--ids" in cli_args
 
 
@@ -297,7 +309,8 @@ def test_direct_signer_wrapper_fetch_signatures():
     from pubtools._quay.signer_wrapper import DirectSignerWrapper
 
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
@@ -324,7 +337,8 @@ def test_direct_signer_wrapper_kinit_failure():
     from pubtools._quay.signer_wrapper import DirectSignerWrapper, SigningError
 
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
@@ -358,7 +372,8 @@ def test_direct_signer_wrapper_missing_output_file():
     from pubtools._quay.signer_wrapper import DirectSignerWrapper, SigningError
 
     settings = {
-        "pyxis_server": "https://pyxis.example.com/graphql/",
+        "pyxis_server": "https://pyxis.example.com",
+        "direct_sign_pyxis_url": "https://direct-pyxis.example.com/graphql/",
         "direct_sign_ktfile": "/path/to/keytab",
         "direct_sign_principal": "test@EXAMPLE.COM",
     }
