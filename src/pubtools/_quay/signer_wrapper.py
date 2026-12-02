@@ -680,6 +680,7 @@ class DirectSignerSettingsSchema(Schema):
     num_thread_pyxis = fields.Integer(required=False, dump_default=7)
     direct_sign_ktfile = fields.String(required=True)
     direct_sign_principal = fields.String(required=True)
+    direct_sign_pyxis_url = fields.String(required=True)
     direct_sign_key_aliases = fields.Dict(
         keys=fields.String(), values=fields.String(), required=False
     )
@@ -832,7 +833,7 @@ class DirectSignerWrapper(SignerWrapper):
                 "--input-file",
                 output_path,
                 "--pyxis-url",
-                self.settings["pyxis_server"],
+                self.settings["direct_sign_pyxis_url"],
                 "--cert",
                 cert,
                 "--key",
