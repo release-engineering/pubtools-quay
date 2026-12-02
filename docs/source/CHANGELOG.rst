@@ -1,6 +1,10 @@
 ChangeLog
 =========
 
+0.38.2 (2026-12-02)
+-------------------
+* Support key aliases in direct signer
+
 0.38.1 (2026-11-24)
 -------------------
 * Do not use the system proxy for direct signing
