@@ -1,6 +1,10 @@
 ChangeLog
 =========
 
+0.38.3 (2026-12-02)
+-------------------
+* Use a dedicated Pyxis URL for direct signing
+
 0.38.2 (2026-12-02)
 -------------------
 * Support key aliases in direct signer
