@@ -303,6 +303,7 @@ def test_direct_signer_wrapper_remove_signatures():
         assert "--pyxis-server" in cli_args
         assert "https://pyxis.example.com" in cli_args
         assert "--ids" in cli_args
+        assert "--request-threads" in cli_args
 
 
 def test_direct_signer_wrapper_fetch_signatures():
@@ -331,6 +332,7 @@ def test_direct_signer_wrapper_fetch_signatures():
         mock_run_entrypoint.assert_called_once()
         args = mock_run_entrypoint.call_args[0]
         assert args[0] == ("pubtools-pyxis", "mod", "pubtools-pyxis-get-signatures")
+        assert "--request-threads" not in args[2]
 
 
 def test_direct_signer_wrapper_kinit_failure():
