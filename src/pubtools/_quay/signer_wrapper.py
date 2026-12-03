@@ -299,18 +299,12 @@ class MsgSignerWrapper(SignerWrapper):
         chunk_size = self.MAX_MANIFEST_DIGESTS_PER_SEARCH_REQUEST
         manifest_digests = sorted(list(set(manifest_digests)))
 
-        args = ["--pyxis-server", self.settings["pyxis_server"]]
-        args += ["--pyxis-ssl-crtfile", cert]
-        args += ["--pyxis-ssl-keyfile", key]
-        args += ["--request-threads", str(self.settings.get("num_thread_pyxis", 7))]
-
         for chunk_start in range(0, len(manifest_digests), chunk_size):
             chunk = manifest_digests[chunk_start : chunk_start + chunk_size]  # noqa: E203
 
             args = ["--pyxis-server", self.settings["pyxis_server"]]
             args += ["--pyxis-ssl-crtfile", cert]
             args += ["--pyxis-ssl-keyfile", key]
-            args += ["--request-threads", str(self.settings.get("num_thread_pyxis", 7))]
 
             with tempfile.NamedTemporaryFile(
                 mode="w", prefix="pubtools_quay_get_signatures_"
@@ -862,18 +856,12 @@ class DirectSignerWrapper(SignerWrapper):
         chunk_size = self.MAX_MANIFEST_DIGESTS_PER_SEARCH_REQUEST
         manifest_digests = sorted(list(set(manifest_digests)))
 
-        args = ["--pyxis-server", self.settings["pyxis_server"]]
-        args += ["--pyxis-ssl-crtfile", cert]
-        args += ["--pyxis-ssl-keyfile", key]
-        args += ["--request-threads", str(self.settings.get("num_thread_pyxis", 7))]
-
         for chunk_start in range(0, len(manifest_digests), chunk_size):
             chunk = manifest_digests[chunk_start : chunk_start + chunk_size]  # noqa: E203
 
             args = ["--pyxis-server", self.settings["pyxis_server"]]
             args += ["--pyxis-ssl-crtfile", cert]
             args += ["--pyxis-ssl-keyfile", key]
-            args += ["--request-threads", str(self.settings.get("num_thread_pyxis", 7))]
 
             with tempfile.NamedTemporaryFile(
                 mode="w", prefix="pubtools_quay_get_signatures_"
