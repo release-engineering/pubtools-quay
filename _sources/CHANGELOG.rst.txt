@@ -1,6 +1,10 @@
 ChangeLog
 =========
 
+0.38.4 (2026-12-03)
+-------------------
+* Fix unsupported Pyxis signature-fetch arguments
+
 0.38.3 (2026-12-02)
 -------------------
 * Use a dedicated Pyxis URL for direct signing
