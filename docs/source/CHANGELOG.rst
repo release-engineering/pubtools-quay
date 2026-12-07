@@ -1,6 +1,11 @@
 ChangeLog
 =========
 
+0.38.5 (2026-12-07)
+-------------------
+* Sign containers with the direct signer before pushing them
+* Avoid direct signer setup when clearing or removing repositories
+
 0.38.4 (2026-12-03)
 -------------------
 * Fix unsupported Pyxis signature-fetch arguments
