@@ -116,6 +116,10 @@ def test_direct_signer_wrapper_success():
         )
 
 
+def test_direct_signer_wrapper_signs_before_push():
+    assert DirectSignerWrapper.pre_push is True
+
+
 def test_direct_signer_wrapper_uses_configured_key_alias():
     settings = {
         "pyxis_server": "https://pyxis.example.com",

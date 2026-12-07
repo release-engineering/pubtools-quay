@@ -684,7 +684,7 @@ class DirectSignerWrapper(SignerWrapper):
     """Wrapper for direct signer functionality."""
 
     label = "direct_signer"
-    pre_push = False
+    pre_push = True
 
     SCHEMA = DirectSignerSettingsSchema
     entry_point_conf = ["signing", "console_scripts", "sign-container"]
