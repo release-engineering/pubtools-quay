@@ -227,7 +227,7 @@
 
     <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">signer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">signers</span><span class="p">):</span>
         <span class="n">signercls</span> <span class="o">=</span> <span class="n">SIGNER_BY_LABEL</span><span class="p">[</span><span class="n">signer</span><span class="p">]</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">signercls</span><span class="o">.</span><span class="n">pre_push</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">signercls</span><span class="o">.</span><span class="n">removes_signatures</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="n">_signer</span> <span class="o">=</span> <span class="n">signercls</span><span class="p">(</span><span class="n">config_file</span><span class="o">=</span><span class="n">signer_configs</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
         <span class="n">_signer</span><span class="o">.</span><span class="n">remove_signatures</span><span class="p">(</span><span class="n">outdated_manifests</span><span class="p">,</span> <span class="n">_exclude</span><span class="o">=</span><span class="p">[])</span>

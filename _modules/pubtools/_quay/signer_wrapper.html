@@ -131,6 +131,7 @@
 
     <span class="n">label</span> <span class="o">=</span> <span class="s2">"unused"</span>
     <span class="n">pre_push</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">removes_signatures</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="n">SCHEMA</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="n">Schema</span><span class="p">]</span> <span class="o">=</span> <span class="n">NoSchema</span>
     <span class="n">entry_point_conf</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"signer"</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">,</span> <span class="s2">"signer"</span><span class="p">]</span>
@@ -310,6 +311,7 @@
 
     <span class="n">label</span> <span class="o">=</span> <span class="s2">"msg_signer"</span>
     <span class="n">pre_push</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">removes_signatures</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="n">entry_point_conf</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"pubtools-sign"</span><span class="p">,</span> <span class="s2">"modules"</span><span class="p">,</span> <span class="s2">"pubtools-sign-msg-container-sign"</span><span class="p">]</span>
 
@@ -765,7 +767,7 @@
 <span class="w">    </span><span class="sd">"""Wrapper for direct signer functionality."""</span>
 
     <span class="n">label</span> <span class="o">=</span> <span class="s2">"direct_signer"</span>
-    <span class="n">pre_push</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">pre_push</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="n">SCHEMA</span> <span class="o">=</span> <span class="n">DirectSignerSettingsSchema</span>
     <span class="n">entry_point_conf</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"signing"</span><span class="p">,</span> <span class="s2">"console_scripts"</span><span class="p">,</span> <span class="s2">"sign-container"</span><span class="p">]</span>
