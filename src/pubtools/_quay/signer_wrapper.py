@@ -50,6 +50,7 @@ class SignerWrapper:
 
     label = "unused"
     pre_push = False
+    removes_signatures = False
 
     SCHEMA: Type[Schema] = NoSchema
     entry_point_conf = ["signer", "group", "signer"]
@@ -229,6 +230,7 @@ class MsgSignerWrapper(SignerWrapper):
 
     label = "msg_signer"
     pre_push = True
+    removes_signatures = True
 
     entry_point_conf = ["pubtools-sign", "modules", "pubtools-sign-msg-container-sign"]
 
@@ -684,7 +686,7 @@ class DirectSignerWrapper(SignerWrapper):
     """Wrapper for direct signer functionality."""
 
     label = "direct_signer"
-    pre_push = False
+    pre_push = True
 
     SCHEMA = DirectSignerSettingsSchema
     entry_point_conf = ["signing", "console_scripts", "sign-container"]

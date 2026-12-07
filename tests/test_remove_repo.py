@@ -161,6 +161,32 @@ def test_args_missing_quay_password(mock_remove_repositories):
     mock_remove_repositories.assert_not_called()
 
 
+@mock.patch("pubtools._quay.remove_repo.item_processor_for_internal_data")
+@mock.patch("pubtools._quay.remove_repo.QuayClient")
+@mock.patch("pubtools._quay.remove_repo.QuayApiClient")
+def test_direct_signer_does_not_require_signing_settings_for_cleanup(
+    mock_quay_api_client, mock_quay_client, mock_item_processor
+):
+    direct_signer = mock.MagicMock(removes_signatures=False)
+    mock_item_processor.return_value.generate_all_existing_manifests_metadata.return_value = []
+    settings = {
+        "quay_org": "quay-organization",
+        "quay_user": "some-user",
+        "quay_password": "some-password",
+        "quay_api_token": "some-token",
+        "signers": "direct_signer",
+        "signer_configs": "",
+    }
+
+    with mock.patch.dict(remove_repo.SIGNER_BY_LABEL, {"direct_signer": direct_signer}):
+        remove_repo.remove_repositories("namespace/image", settings)
+
+    direct_signer.assert_not_called()
+    mock_quay_api_client.return_value.delete_repository.assert_called_once_with(
+        "quay-organization/namespace----image"
+    )
+
+
 @mock.patch("pubtools._quay.remove_repo.QuayClient")
 @mock.patch("pubtools._quay.remove_repo.QuayApiClient")
 def test_run(

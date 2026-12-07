@@ -146,7 +146,7 @@ def clear_repositories(repositories: str, settings: Dict[str, Any]) -> None:
 
     for n, signer in enumerate(signers):
         signercls = SIGNER_BY_LABEL[signer]
-        if not signercls.pre_push:
+        if not signercls.removes_signatures:
             continue
         _signer = signercls(config_file=signer_configs[n], settings=settings)
         _signer.remove_signatures(outdated_manifests, _exclude=[])
