@@ -160,6 +160,31 @@ def test_args_missing_quay_password(mock_clear_repositories):
 
 
 @mock.patch("pubtools._quay.clear_repo.untag_images")
+@mock.patch("pubtools._quay.clear_repo.item_processor_for_internal_data")
+@mock.patch("pubtools._quay.clear_repo.QuayClient")
+def test_direct_signer_does_not_require_signing_settings_for_cleanup(
+    mock_quay_client, mock_item_processor, mock_untag_images
+):
+    direct_signer = mock.MagicMock(removes_signatures=False)
+    mock_item_processor.return_value.generate_all_existing_manifests_metadata.return_value = []
+    mock_quay_client.return_value.get_repository_tags.return_value = {"tags": []}
+    settings = {
+        "quay_org": "quay-organization",
+        "quay_user": "some-user",
+        "quay_password": "some-password",
+        "quay_api_token": "some-token",
+        "signers": "direct_signer",
+        "signer_configs": "",
+    }
+
+    with mock.patch.dict(clear_repo.SIGNER_BY_LABEL, {"direct_signer": direct_signer}):
+        clear_repo.clear_repositories("namespace/image", settings)
+
+    direct_signer.assert_not_called()
+    mock_untag_images.assert_called_once()
+
+
+@mock.patch("pubtools._quay.clear_repo.untag_images")
 @mock.patch("pubtools._quay.clear_repo.QuayClient")
 def test_run(
     mock_quay_client,
